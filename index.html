@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>FAST InHand</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0A2550; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!-- หน้าครอบ FAST InHand: ฝังระบบเต็มจอ เพื่อไม่ให้แถบ "แอปพลิเคชันนี้สร้างโดยผู้ใช้ Google Apps Script" ขึ้น
+     ส่งรหัสท้ายลิงก์ (?p=dept&u=…&k=… / ?p=dept&g=…) ต่อเข้าไปในระบบให้ครบ -->
+<iframe id="app" title="FAST InHand" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  // ลิงก์ใช้งานจริงของระบบ (Deploy "A1 ต้นแบบอันนี้") · ถ้าวันหนึ่งลิงก์ /exec เปลี่ยน แก้บรรทัดนี้บรรทัดเดียว
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzg4fi2Cx03RXJ4bhPoEjNt8fN61yibGpO2dmE0kZ97iVFEmOv4lpzeW-QvNdejz-lvsw/exec';
+  document.getElementById('app').src = EXEC + location.search;
+  if (/[?&]p=dept\b/.test(location.search)) document.title = 'รับเอกสาร · FAST InHand';
+</script>
+</body>
+</html>
